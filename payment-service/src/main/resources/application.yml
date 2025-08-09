@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: payment-service
+
+external:
+  product-service:
+    url: http://localhost:8090/api/v1/product

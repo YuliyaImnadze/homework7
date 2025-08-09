@@ -11,6 +11,7 @@ import org.example.productservice.mapper.ProductMapper;
 import org.example.productservice.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -37,6 +38,13 @@ public class ProductService {
         UserEntity user = userService.findById(request.getUserId())
                 .orElseThrow(() -> new UserNotFoundException(request.getUserId()));
         ProductEntity product = productMapper.toProductEntity(request, user);
+        return productMapper.toProductDtoResponse(productRepository.save(product));
+    }
+
+    public ProductDtoResponse updateBalance(Long productId, BigDecimal amount) {
+        ProductEntity product = productRepository.findById(productId)
+                .orElseThrow(() -> new ProductNotFoundException(productId));
+        product.setBalance(amount);
         return productMapper.toProductDtoResponse(productRepository.save(product));
     }
 }

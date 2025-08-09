@@ -7,6 +7,7 @@ import org.example.productservice.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -30,4 +31,12 @@ public class ProductController {
     public ResponseEntity<ProductDtoResponse> addProductToUser(@RequestBody ProductDtoRequest request) {
         return ResponseEntity.ok(productService.addProductToUser(request));
     }
+
+    @PatchMapping("/{id}/balance")
+    public ResponseEntity<ProductDtoResponse> updateBalance(
+            @PathVariable Long id,
+            @RequestParam BigDecimal amount) {
+        return ResponseEntity.ok(productService.updateBalance(id, amount));
+    }
+
 }

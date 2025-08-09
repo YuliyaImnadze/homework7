@@ -1,0 +1,15 @@
+package org.example.paymentservice.exception;
+
+import lombok.Getter;
+import org.springframework.http.HttpStatusCode;
+
+@Getter
+public class ApplicationException extends RuntimeException {
+
+    private final HttpStatusCode statusCode;
+
+    public ApplicationException(HttpStatusCode statusCode, String message) {
+        super(message);
+        this.statusCode = statusCode;
+    }
+}
